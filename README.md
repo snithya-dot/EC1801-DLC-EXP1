@@ -20,11 +20,41 @@ exp1_boolean_min_tb.v	Verilog testbench
 exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
-
+// Experiment 1 : Minimization and Implementation of a Boolean Function
+// F(A,B,C,D) = Sum of minterms (0, 2, 5, 7, 8, 10, 13, 15)
+// Minimized expression : F = B'D' + BD
+module exp1_boolean_min (
+    input  A, B, C, D,
+    output F
+);
+    // A and C are absent from the minimized expression
+    assign F = (~B & ~D) | (B & D);
+endmodule
 
 
 ## TestBench Program
-
+// Testbench for exp1_boolean_min
+module tb;
+    reg  A, B, C, D;
+    wire F;
+    integer i;
+    // Instantiate the design under test
+    exp1_boolean_min uut (.A(A), .B(B), .C(C), .D(D), .F(F));
+    initial begin
+        // Waveform dump for DVE
+        $dumpfile("exp1_boolean_min.vcd");
+        $dumpvars(0, tb);
+        $display(" A B C D | F");
+        $display("---------+---");
+        $monitor(" %b %b %b %b | %b", A, B, C, D, F);
+        // Apply all 16 input combinations
+        for (i = 0; i < 16; i = i + 1) begin
+            {A, B, C, D} = i;
+            #10;
+        end
+        $finish;
+    end
+endmodule
 
 
 
@@ -85,6 +115,7 @@ and successfully implemented using Verilog HDL.
 
 ## OUTPUT
 
+<img width="808" height="458" alt="image" src="https://github.com/user-attachments/assets/75691bb4-ebe5-414b-9253-e69a894f6084" />
 
 
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis.
